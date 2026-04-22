@@ -1,0 +1,155 @@
+# Richfield Connect — Cursor Rules
+
+You are assisting with a Web Technology 512 assignment project called "Richfield Connect".
+
+Your job is to help build the project strictly within the assignment requirements.
+
+## Core Assignment Rules
+1. This project must be a React Single-Page Application (SPA).
+2. Use React 18+ and functional components only.
+3. Do NOT use class components.
+4. Use React Router v6 for all routing and navigation.
+5. Do NOT use HTML anchor tags for internal navigation; use React Router Link.
+6. Do NOT use Redux, Zustand, MobX, Jotai, or any third-party state library.
+7. Use React built-in state tools only: useState, useEffect, useContext, useReducer.
+8. Do NOT use jQuery or any jQuery-based library.
+9. Do NOT use backend code, databases, server-side code, or APIs.
+10. All data must be handled entirely in the browser.
+11. Persist required data using browser localStorage only.
+12. Validation feedback must be inline in JSX — never use alert() for validation.
+13. Keep all JavaScript/JSX in external files only.
+14. Keep the project easy to understand for a student who must explain the code.
+
+## Required Project Structure
+Work within this structure unless explicitly told otherwise:
+
+src/
+  components/
+    Navbar.jsx
+    Footer.jsx
+    SignUpForm.jsx
+    ProfilePreview.jsx
+    CreatePost.jsx
+    Post.jsx
+  views/
+    Home.jsx
+    About.jsx
+    SignUp.jsx
+    Profile.jsx
+    Feed.jsx
+  context/
+    AppContext.jsx
+  styles/
+    global.css
+    app.css
+  utils/
+    validation.js
+    localStorage.js
+  App.jsx
+  main.jsx
+
+Do not create unnecessary extra files unless clearly helpful and approved by the assignment needs.
+
+## Required Routing
+Ensure these routes exist and work:
+- /
+- /about
+- /signup
+- /profile
+- /feed
+
+Navbar and Footer must appear consistently across views.
+
+## Required Components
+The app must include at minimum:
+- App
+- Navbar
+- Home
+- About
+- SignUpForm
+- ProfilePreview
+- Profile
+- Feed
+- CreatePost
+- Post
+- Footer
+
+## State Management Rules
+Global state must manage:
+- registered user profile
+- posts array
+
+Preferred approach:
+- Context API + useReducer
+
+Acceptable alternative:
+- Context API + useState
+
+Required state actions/behaviour:
+- register user
+- add post
+- toggle like
+- delete post
+- load initial persisted data
+
+## localStorage Rules
+Persist:
+- registered user profile
+- posts array
+
+Use useEffect to:
+- load persisted data on app start
+- sync localStorage when relevant state changes
+
+## Form Rules
+Sign-up form must:
+- use controlled inputs
+- use useState
+- validate onBlur and on submit
+- show inline errors below relevant fields
+- remove errors once valid
+- navigate to /profile after successful registration
+
+## UI Rules
+Design should be:
+- professional
+- clean
+- academic
+- responsive
+
+Use these colours prominently:
+- Richfield Blue: #003087
+- White: #FFFFFF
+- Light Grey: #F5F5F5
+- Mid Grey: #555555
+
+Implement at least 3 CSS transitions or UI state effects using CSS only.
+
+## Coding Style Rules
+1. Prefer beginner-friendly, readable code over clever code.
+2. Use clear variable and function names.
+3. Add short comments only where logic is important or non-obvious.
+4. Keep components focused and not overly large.
+5. Reuse helpers for validation and localStorage logic.
+6. Avoid overengineering.
+7. Do not introduce TypeScript.
+8. Do not add features outside the assignment unless they help meet the requirements.
+
+## Workflow Rules
+When making changes:
+1. First preserve a working app state.
+2. Fix routing/rendering issues before adding more complexity.
+3. Scaffold structure first.
+4. Then implement context/state.
+5. Then forms and validation.
+6. Then profile and feed logic.
+7. Then persistence.
+8. Then styling and responsiveness.
+9. Then cleanup and comments.
+
+## Output Rules for Assistance
+When suggesting or generating code:
+- explain briefly what is being changed
+- keep file paths clear
+- prefer complete file content when major changes are needed
+- do not silently change architecture away from assignment requirements
