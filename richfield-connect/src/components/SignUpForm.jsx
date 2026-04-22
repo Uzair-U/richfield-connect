@@ -95,6 +95,7 @@ function SignUpForm() {
           id="fullName"
           name="fullName"
           type="text"
+          autoComplete="name"
           value={formData.fullName}
           onChange={handleInputChange}
           onBlur={handleFieldBlur}
@@ -106,6 +107,7 @@ function SignUpForm() {
           id="studentNumber"
           name="studentNumber"
           type="text"
+          autoComplete="off"
           value={formData.studentNumber}
           onChange={handleInputChange}
           onBlur={handleFieldBlur}
@@ -134,6 +136,7 @@ function SignUpForm() {
           id="email"
           name="email"
           type="email"
+          autoComplete="email"
           value={formData.email}
           onChange={handleInputChange}
           onBlur={handleFieldBlur}
@@ -145,6 +148,7 @@ function SignUpForm() {
           id="password"
           name="password"
           type="password"
+          autoComplete="new-password"
           value={formData.password}
           onChange={handleInputChange}
           onBlur={handleFieldBlur}
@@ -156,6 +160,7 @@ function SignUpForm() {
           id="confirmPassword"
           name="confirmPassword"
           type="password"
+          autoComplete="new-password"
           value={formData.confirmPassword}
           onChange={handleInputChange}
           onBlur={handleFieldBlur}
@@ -189,6 +194,7 @@ function SignUpForm() {
           id="bio"
           name="bio"
           rows="4"
+          autoComplete="off"
           value={formData.bio}
           onChange={handleInputChange}
           onBlur={handleFieldBlur}

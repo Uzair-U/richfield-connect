@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useRef } from "react";
+import { useEffect, useReducer } from "react";
 import {
   loadPostsFromStorage,
   loadUserFromStorage,
@@ -55,32 +55,20 @@ function appReducer(state, action) {
 }
 
 export function AppProvider({ children }) {
-  const [state, dispatch] = useReducer(appReducer, initialState);
-  const hasHydratedRef = useRef(false);
+  const [state, dispatch] = useReducer(
+    appReducer,
+    initialState,
+    () => ({
+      user: loadUserFromStorage(),
+      posts: loadPostsFromStorage(),
+    })
+  );
 
   useEffect(() => {
-    const savedUser = loadUserFromStorage();
-    const savedPosts = loadPostsFromStorage();
-
-    // Load what was saved before, so refresh keeps the same app state.
-    dispatch({
-      type: "LOAD_INITIAL_DATA",
-      payload: {
-        user: savedUser,
-        posts: savedPosts,
-      },
-    });
-
-    hasHydratedRef.current = true;
-  }, []);
-
-  useEffect(() => {
-    if (!hasHydratedRef.current) return;
     saveUserToStorage(state.user);
   }, [state.user]);
 
   useEffect(() => {
-    if (!hasHydratedRef.current) return;
     savePostsToStorage(state.posts);
   }, [state.posts]);
 

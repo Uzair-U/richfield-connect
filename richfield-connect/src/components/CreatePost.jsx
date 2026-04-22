@@ -7,6 +7,11 @@ function CreatePost({ username, onAddPost }) {
   function handleSubmit(event) {
     event.preventDefault();
 
+    if (!username || !username.trim()) {
+      setPostError("Please register first before creating a post.");
+      return;
+    }
+
     const trimmedContent = postContent.trim();
     if (!trimmedContent) {
       setPostError("Post content cannot be empty.");
@@ -37,6 +42,7 @@ function CreatePost({ username, onAddPost }) {
           setPostContent(event.target.value);
           if (postError) setPostError("");
         }}
+        disabled={!username}
         placeholder="Share an academic thought with the community..."
       />
       {postError && <p className="error-text">{postError}</p>}
