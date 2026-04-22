@@ -25,6 +25,11 @@ function appReducer(state, action) {
         ...state,
         user: action.payload,
       };
+    case "UPDATE_BIO":
+      return {
+        ...state,
+        user: state.user ? { ...state.user, bio: action.payload } : state.user,
+      };
     case "ADD_POST":
       return {
         ...state,
@@ -76,6 +81,7 @@ export function AppProvider({ children }) {
     user: state.user,
     posts: state.posts,
     registerUser: (user) => dispatch({ type: "REGISTER_USER", payload: user }),
+    updateBio: (bioText) => dispatch({ type: "UPDATE_BIO", payload: bioText }),
     addPost: (post) => dispatch({ type: "ADD_POST", payload: post }),
     toggleLike: (postId) => dispatch({ type: "TOGGLE_LIKE", payload: postId }),
     deletePost: (postId) => dispatch({ type: "DELETE_POST", payload: postId }),

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useState } from "react";
 import { useAppContext } from "../context/useAppContext";
 
 function getInitials(fullName = "") {
@@ -7,7 +8,10 @@ function getInitials(fullName = "") {
 }
 
 function Profile() {
-  const { user, posts } = useAppContext();
+  const { user, posts, updateBio } = useAppContext();
+  const [isEditingBio, setIsEditingBio] = useState(false);
+  const [bioDraft, setBioDraft] = useState("");
+  const [bioError, setBioError] = useState("");
 
   if (!user) {
     return (
@@ -50,7 +54,63 @@ function Profile() {
           </div>
         </div>
 
-        <p className="profile-bio">{user.bio}</p>
+        {isEditingBio ? (
+          <div className="bio-editor">
+            <textarea
+              rows="4"
+              value={bioDraft}
+              onChange={(event) => {
+                setBioDraft(event.target.value);
+                if (bioError) setBioError("");
+              }}
+            />
+            {bioError && <p className="error-text">{bioError}</p>}
+            <div className="bio-actions">
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={() => {
+                  const cleanBio = bioDraft.trim();
+                  if (cleanBio.length < 20) {
+                    setBioError("Bio must be at least 20 characters.");
+                    return;
+                  }
+
+                  // Simple save: update global state so localStorage sync runs.
+                  updateBio(cleanBio);
+                  setIsEditingBio(false);
+                }}
+              >
+                Save Bio
+              </button>
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={() => {
+                  setBioDraft(user.bio);
+                  setBioError("");
+                  setIsEditingBio(false);
+                }}
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        ) : (
+          <>
+            <p className="profile-bio">{user.bio}</p>
+            <button
+              type="button"
+              className="btn-secondary"
+              onClick={() => {
+                setBioDraft(user.bio);
+                setIsEditingBio(true);
+              }}
+            >
+              Edit Bio
+            </button>
+          </>
+        )}
 
         <div className="stats-row">
           <div>
